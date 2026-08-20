@@ -17,7 +17,10 @@ def ft_red(array) -> list:
 
 def ft_green(array) -> list:
     """Here is function that changes the image green"""
-    green = array - [255, 0, 255]
+    green = np.zeros((array.shape[0], array.shape[1], 3), dtype=array.dtype)
+    for x in range(array.shape[0]):
+        for y in range(array.shape[1]):
+            green[x][y] = [0, array[x][y][1], 0]
     return green
 
 
@@ -110,10 +113,14 @@ def ft_zoom(img_arr: list) -> list:
 
 def main():
     """Here is a Main that tests the code"""
-    # (ft_display((ft_red(ft_load("./landscape.jpg")))))
-    # (ft_display((ft_blue(ft_load("./landscape.jpg")))))
-    # (ft_display((ft_green(ft_load("./landscape.jpg")))))
-    (ft_display((ft_grey(ft_load("./landscape.jpg")))))
+    array = ft_load("landscape.jpg")
+    ft_display(array)
+    ft_display(ft_invert(array))
+    ft_display(ft_red(array))
+    ft_display(ft_green(array))
+    ft_display(ft_blue(array))
+    ft_display(ft_grey(array))
+    print(ft_invert.__doc__)
 
 
 if __name__ == "__main__":
